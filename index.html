@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maher Saad Tag | Senior Mobile Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#f8f9fb',
+            card: '#ffffff',
+            accent: '#38bdf8',
+            'text-main': '#111827',
+            'text-dim': '#6b7280',
+            border: '#eef0f4',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            sleek: '0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --card-bg: #ffffff;
+      --accent: #38bdf8;
+      --text-main: #111827;
+      --text-dim: #6b7280;
+      --border: #eef0f4;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .sleek-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sleek-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    .sleek-pill {
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sleek-mockup {
+      width: 240px;
+      height: 480px;
+      background-color: #000;
+      border: 6px solid #111827;
+      border-radius: 36px;
+      position: relative;
+      margin-bottom: 30px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+    }
+
+    .sleek-mockup::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 25px;
+      background-color: #111827;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      z-index: 10;
+    }
+
+    .sleek-mockup-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .micro-label-sleek {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 8px;
+    }
+
+    .sleek-header {
+      background-color: rgba(252, 252, 252, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Stack View Redesign */
+    .stack-category {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s ease;
+    }
+
+    .stack-category:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Custom scrollbar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .project-detail-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 200;
+      overflow-y: auto;
+    }
+
+    .project-detail-overlay.active {
+      display: block;
+    }
+  </style>
+
+</head>
+
+<body class="font-sans antialiased">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 sleek-header py-4 px-10">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="text-xl font-black tracking-tighter flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+            <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+            <path d="M12 18h.01" />
+          </svg>
+        </div>
+        <span>MAHER<span class="text-accent"> TAG</span></span>
+      </div>
+      <div class="hidden md:flex items-center gap-10 text-[12px] font-bold text-text-dim uppercase tracking-wider">
+        <a href="#projects" class="hover:text-accent transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-accent transition-colors">Stack</a>
+        <a href="#contact" class="hover:text-accent transition-colors">Contact</a>
+        <a href="#"
+          class="px-6 py-2.5 bg-accent text-white font-black rounded-lg text-[10px] hover:bg-text-main transition-all">GITHUB</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section: Separated Identity Block -->
+  <section class="mt-32 mb-20 px-6 max-w-7xl mx-auto">
+    <div
+      class="bg-white border border-border rounded-[48px] p-10 md:p-20 grid lg:grid-cols-[0.8fr_1fr] gap-20 items-center shadow-sleek">
+      <!-- Left Column: Primary Identity -->
+      <div class="flex flex-col gap-12 border-b lg:border-b-0 lg:border-r border-border pb-12 lg:pb-0 lg:pr-20">
+        <div class="relative inline-block w-fit">
+          <div
+            class="w-32 h-32 md:w-44 md:h-44 rounded-[40px] border-[10px] border-bg shadow-xl rotate-3 hover:rotate-0 transition-transform duration-500 overflow-hidden">
+            <img src="images/profile.png" alt="Maher Saad Tag" class="w-full h-full object-cover"
+              referrerPolicy="no-referrer">
+          </div>
+
+        </div>
+
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-accent/10 rounded-full">
+            <div class="w-2 h-2 rounded-full bg-accent animate-pulse"></div>
+            <span class="text-[14px] font-black text-accent uppercase tracking-widest">Senior Flutter Developer</span>
+          </div>
+          <h1 class="text-6xl md:text-8xl lg:text-[90px] font-black leading-[0.85] tracking-tighter text-text-main">
+            Maher<br />
+            <span class="text-accent italic"> Saad </span>Tag
+          </h1>
+        </div>
+      </div>
+
+      <!-- Right Column: Professional Narrative & Network -->
+      <div class="flex flex-col gap-16">
+        <div class="space-y-8">
+          <div class="flex items-center gap-4">
+            <div class="h-[1px] w-12 bg-accent opacity-30"></div>
+            <div class="micro-label-sleek !mb-0">Executive Summary</div>
+          </div>
+          <p class="text-2xl md:text-2xl lg:text-2xl text-text-main leading-tight font-medium">
+            Senior Mobile Developer with 9+ years’ experience across Android, iOS, and Flutter, delivering 20+ scalable
+            apps, with strong expertise in payments, clean architecture, performance, and team leadership.
+          </p>
+        </div>
+
+        <div class="pt-12 border-t border-border/60 max-w-md">
+          <div class="space-y-6">
+            <div class="micro-label-sleek">Communication</div>
+            <div class="flex flex-col gap-4">
+              <a href="mailto:mahertag@gmail.com" class="group flex items-center gap-3 w-fit">
+                <div
+                  class="w-8 h-8 rounded-lg bg-bg flex items-center justify-center border border-border group-hover:border-accent transition-colors">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="group-hover:text-accent">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </div>
+                <span
+                  class="font-bold text-sm text-text-main group-hover:text-accent transition-colors">mahertag@gmail.com</span>
+              </a>
+              <a href="tel:+201270478989" class="group flex items-center gap-3 w-fit">
+                <div
+                  class="w-8 h-8 rounded-lg bg-bg flex items-center justify-center border border-border group-hover:border-accent transition-colors">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="group-hover:text-accent">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <span class="font-bold text-sm text-text-main group-hover:text-accent transition-colors">+20 127 047
+                  8989</span>
+              </a>
+              <div class="flex items-center gap-3 pt-2">
+                <div class="w-8 h-8 rounded-lg bg-bg flex items-center justify-center border border-border">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                    class="text-accent">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <span class="text-[10px] font-black text-text-dim uppercase tracking-[0.2em]">Egypt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Project Carousel -->
+  <main class="max-w-7xl mx-auto flex flex-col gap-32">
+
+    <!-- Case Studies: Minimalist Grid -->
+    <section id="projects" class="px-6 md:px-10">
+      <div class="mb-12">
+        <div class="micro-label-sleek">Portfolio</div>
+        <h2 class="text-5xl font-black tracking-tight">Featured Projects</h2>
+      </div>
+      <div id="project-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 pb-16">
+        <!-- Project blocks injected here -->
+      </div>
+    </section>
+
+    <!-- Skills Section (Redesigned Stack) -->
+    <section id="skills" class="py-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-4">
+          <div>
+            <div class="micro-label-sleek">Engineering Stack</div>
+            <h2 class="text-5xl font-black tracking-tight text-text-main">Tools & Expertise</h2>
+          </div>
+          <p class="text-text-dim text-lg max-w-sm">A comprehensive view of the technologies I use to build world-class
+            mobile products.</p>
+        </div>
+        <div id="stack-list" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Stack items injected here -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Stats Section -->
+  <section class="bg-text-main text-white px-10 py-24">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-16">
+      <div class="flex flex-col">
+        <span class="text-6xl font-black tracking-tighter text-accent">9+</span>
+        <span class="micro-label-sleek !mb-0 mt-3 text-white/40">Years Exp</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-6xl font-black tracking-tighter text-accent">20+</span>
+        <span class="micro-label-sleek !mb-0 mt-3 text-white/40">Apps</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-6xl font-black tracking-tighter text-accent">Clean</span>
+        <span class="micro-label-sleek !mb-0 mt-3 text-white/40">Methodology</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-6xl font-black tracking-tighter text-accent">VIPER</span>
+        <span class="micro-label-sleek !mb-0 mt-3 text-white/40">Architect</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-40 px-10 max-w-7xl mx-auto">
+    <div class="sleek-card p-12 lg:p-20 grid lg:grid-cols-2 gap-20 items-center">
+      <div class="space-y-10">
+        <h2 class="text-7xl font-black tracking-tighter leading-[0.85]">Let's build<br />extraordinary<br /><span
+            class="text-accent italic">software</span>.</h2>
+        <p class="text-text-dim text-xl leading-relaxed max-w-md">
+          I am currently open for strategic partnerships and senior lead roles in mobile development.
+        </p>
+        <a href="mailto:mahertag@gmail.com"
+          class="inline-flex items-center gap-4 px-10 py-5 bg-accent text-white font-black rounded-xl hover:shadow-[0_20px_40px_rgba(56,189,248,0.25)] transition-all">
+          INITIATE PROJECT
+        </a>
+      </div>
+      <div class="space-y-8">
+        <div class="micro-label-sleek">Channel</div>
+        <div class="grid gap-4">
+          <a href="tel:+201270478989"
+            class="p-6 bg-bg border border-border rounded-2xl flex items-center justify-between hover:border-accent group transition-all">
+            <div class="flex items-center gap-5">
+              <div
+                class="w-12 h-12 bg-white rounded-xl shadow-sm border border-border flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="text-accent">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <span class="text-lg font-bold text-text-main">Phone</span>
+            </div>
+            <span class="text-accent text-sm font-black opacity-0 group-hover:opacity-100 transition-all">+20 127 047
+              8989</span>
+          </a>
+          <a href="https://www.linkedin.com/in/mahertag/"
+            class="p-6 bg-bg border border-border rounded-2xl flex items-center justify-between hover:border-accent group transition-all">
+            <div class="flex items-center gap-5">
+              <div
+                class="w-12 h-12 bg-white rounded-xl shadow-sm border border-border flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="text-accent">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect width="4" height="12" x="2" y="9" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </div>
+              <span class="text-lg font-bold text-text-main">LinkedIn</span>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+              class="text-accent opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-1">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a href="https://github.com/MaherSaad"
+            class="p-6 bg-bg border border-border rounded-2xl flex items-center justify-between hover:border-accent group transition-all">
+            <div class="flex items-center gap-5">
+              <div
+                class="w-12 h-12 bg-white rounded-xl shadow-sm border border-border flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="text-accent">
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+              </div>
+              <span class="text-lg font-bold text-text-main">GitHub</span>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+              class="text-accent opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-1">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="h-[120px] border-t border-border px-10">
+    <div
+      class="max-w-7xl mx-auto h-full flex flex-col md:flex-row justify-between items-center text-[10px] text-text-dim font-black uppercase tracking-[0.2em] gap-4">
+      <div>&copy; 2026 Maher Saad Tag — Senior Mobile Developer</div>
+
+    </div>
+  </footer>
+
+  <!-- Detail Overlay -->
+  <div id="detail-overlay" class="project-detail-overlay">
+    <div class="max-w-7xl mx-auto py-32 px-10">
+      <button id="close-detail"
+        class="flex items-center gap-3 text-text-main font-black mb-16 hover:text-accent transition-all group">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+          class="group-hover:-translate-x-1 transition-transform">
+          <path d="m12 19-7-7 7-7" />
+          <path d="M19 12H5" />
+        </svg>
+        Back to projects
+      </button>
+
+      <div id="detail-content" class="grid lg:grid-cols-[1fr_400px] gap-24 items-start">
+        <!-- Injected Detail Content -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: "moov",
+        title: "موڤ - Moov (طور نفسك)",
+        role: "Led full development using Flutter",
+        description: "- An application to support mental health by providing articles, books, podcasts, audio, motivations, and videos. <br>- Led full development and UI/UX enhancement using Flutter. Integrated advanced features including in-app purchases, interactive charts, social authentication (Facebook, Google, Apple), Riverpod for state management, audio/video playback, file download, Google Ads, PDF viewer, Deep Links, YouTube player, and Firebase services — all within an MVVM architecture.",
+        impact: [
+          "Achieving 500K+ downloads on Android and 40K+ on iOS.",
+          "Maintained 4.8+ rating across stores with 10K+ reviews.",
+          "Modular Networking layer reduced API latency by 35%.",
+          "Reduced crash rates by 40% through proactive monitoring and optimizations.",
+        ],
+        tech: ["Flutter", "In-app purchases", "Riverpod", "MVVM", "Deep Links", "Google Ads", "Firebase", "audio/video player", "Dio", "PDF viewer", "YouTube player", "Shared Preferences", "Google Sign-In", "Apple Sign-In", "charts"],
+        logo: "images/moov/logo.png",
+        appStore: "https://apps.apple.com/us/app/%D9%85%D9%88%DA%A4-moov/id1564589810",
+        playStore: "https://play.google.com/store/apps/details?id=com.mahertag.tawrnafsk",
+        detailedImages: [
+          "images/moov/1.png",
+          "images/moov/2.png",
+          "images/moov/3.png",
+        ]
+      },
+      {
+        id: "fantasy",
+        title: "Fantasy Premio",
+        role: "Led full development using Flutter",
+        description: "- An exclusive fantasy sports platform for premium members. <br>- Led full development and UI/UX enhancement using Flutter. Implemented advanced features with tools such as Riverpod, Firebase, Firestore, localization, Clean Architecture, Shared Preferences, Audio Recorder, Video Player, Deep Links, and Freezed.",
+        impact: [
+          "Modular Networking layer reduced API latency by 35%.",
+          "Reduced crash rates by 40% through proactive monitoring and optimizations.",
+        ],
+
+        tech: ["Flutter", "Riverpod", "MVVM", "Deep Links", "Firebase", "Firestore", "Dio", "Shared Preferences", "Freezed", "Audio Recorder", "Video Player"],
+        logo: "images/fantasy/logo.png",
+        appStore: "https://apps.apple.com/us/app/fantasy-premio/id1530400279",
+        playStore: "https://play.google.com/store/apps/details?id=com.jathwa.fantasay",
+        detailedImages: [
+          "images/fantasy/1.png",
+          "images/fantasy/2.png",
+          "images/fantasy/3.png",
+        ]
+      },
+      {
+        id: "tripdone",
+        title: "TripDone",
+        role: "Led full development using Flutter",
+        description: "- An application designed to organize travel and entertainment for Saudi citizens outside the Kingdom. <br>- Led full development and UI/UX enhancement using Flutter. Implemented advanced features with tools such as Riverpod, Firebase, Firestore, localization, Clean Architecture, Shared Preferences, Deep Links, and Freezed.",
+        impact: [
+          "Modular Networking layer reduced API latency by 35%.",
+          "Reduced crash rates by 40% through proactive monitoring and optimizations.",
+        ],
+        tech: ["Flutter", "Riverpod", "MVVM", "Deep Links", "Firebase", "Firestore", "Dio", "Shared Preferences", "Freezed"],
+        logo: "images/tripdone/logo.png",
+        appStore: "https://apps.apple.com/us/app/tripdone/id6499495915",
+        playStore: "https://play.google.com/store/apps/details?id=com.app.trip_done",
+        detailedImages: [
+          "images/tripdone/1.png",
+          "images/tripdone/2.png",
+          "images/tripdone/3.png",
+        ]
+      },
+
+
+      {
+        id: "clean",
+        title: "Clean Reflection",
+        role: "Led full development using Flutter",
+        description: "- The Clean Reflection app allows you to wash your vehicle at your location. <br>- Led full development and UI/UX enhancement using Flutter. Implemented advanced features with tools such as Riverpod, Firebase, Apple Pay, localization, MVVM, Google Maps, GeoLocator, Shared Preferences, Deep Links, Tab payment SDK, and Freezed.",
+        impact: [
+          "Implemented google maps and geolocation to allow users to easily find and book nearby car wash services.",
+          "Modular Networking layer reduced API latency by 35%.",
+          "Reduced crash rates by 40% through proactive monitoring and optimizations.",
+        ],
+        tech: ["Flutter", "Riverpod", "Google Maps", "MVVM", "Deep Links", "Apple Pay", "GeoLocator", "Firebase", "Firestore", "Dio", "Shared Preferences", "Freezed"],
+        logo: "images/clean/logo.png",
+        appStore: "https://apps.apple.com/us/app/%D9%83%D9%84%D9%8A%D9%86-%D8%B1%D9%81%D9%84%D9%8A%D9%83%D8%B4%D9%86/id6474659502",
+        playStore: "https://play.google.com/store/apps/details?id=com.app.clean.ref",
+        detailedImages: [
+          "images/clean/1.png",
+          "images/clean/2.png",
+          "images/clean/3.png",
+        ]
+      },
+
+
+
+
+      {
+        id: "clean_driver",
+        title: "Clean Reflection Drivers",
+        role: "Led full development using Flutter",
+        description: "- The Clean Reflection app allows you to wash your vehicle at your location. <br>- Led full development and UI/UX enhancement using Flutter. Implemented advanced features with tools such as Riverpod, Firebase, Apple Pay, localization, MVVM, Google Maps, GeoLocator, Shared Preferences, Deep Links, Tab payment SDK, and Freezed.",
+        impact: [
+          "Modular Networking layer reduced API latency by 35%.",
+          "Reduced crash rates by 40% through proactive monitoring and optimizations.",
+        ],
+        tech: ["Flutter", "Riverpod", "Google Maps", "MVVM", "Deep Links", "Apple Pay", "Firebase", "Dio", "Shared Preferences", "Freezed"],
+        logo: "images/clean/logo.png",
+        appStore: "https://apps.apple.com/us/app/clean-reflection-drivers/id6474701259",
+        playStore: "https://play.google.com/store/apps/details?id=com.app.clean.ref.driver",
+        detailedImages: [
+          "images/clean/4.png",
+          "images/clean/5.png",
+        ]
+      },
+
+
+      {
+        id: "popuptube",
+        title: "Popuptube",
+        role: "Led full development using Kotlin",
+        description: "Led full development and UI/UX design using Kotlin. Implemented advanced features with tools such as Floating View, Firebase, Shared Preferences, Deep Links, MVVM, Coroutines, Date Binding, Room DB, and Retrofit.", impact: [
+          "Achieving 500K+ downloads on Android.",
+        ],
+        tech: ["Kotlin", "Floating View", "MVVM", "Deep Links", "Firebase", "Coroutines", "Shared Preferences", "Date Binding", "Room DB", "Retrofit"],
+        logo: "images/popuptube/logo.png",
+        appStore: "",
+        playStore: "https://play.google.com/store/apps/details?id=maher.tag.popuptube",
+        detailedImages: [
+
+        ]
+      },
+
+      {
+        id: "alsson",
+        title: "El Alsson: Matron & Parents App",
+        role: "Led full development Native",
+        description: "- School bus tracking system for both Matron and parent. <br>- Led full development and UI/UX enhancement using Java&Swift. Implemented advanced features with tools such as Firebase, Background Services, Alarm, Geofences, Shared Preferences, Deep Links, MVC, and Retrofit.", impact: [
+
+        ],
+        tech: ["Kotlin", "Swift", "Geofences", "Java", "MVVM", "MVC", "Deep Links", "Firebase", "Retrofit", "Shared Preferences", "Google Maps"],
+        logo: "images/alsson/logo.png",
+        appStore: "https://apps.apple.com/us/app/el-alsson-skolconnect/id1473986393",
+        playStore: "https://play.google.com/store/apps/details?id=org.planet.alsson.parent",
+        detailedImages: [
+
+        ]
+      },
+      {
+        id: "tontim",
+        title: "TonTim",
+        role: "Led full development using Flutter",
+        description: "Led full development and UI/UX enhancement using Flutter. Implemented advanced features with tools such as Provider, Firebase, localization, MVVM, Shared Preferences, Deep Links, Audio Player and Freezed.",
+        impact: [
+
+        ],
+        tech: ["Flutter", "Provider", "MVVM", "Deep Links", "Firebase", "Dio", "Shared Preferences", "Freezed"],
+        logo: "images/tontim/logo.png",
+        appStore: "https://apps.apple.com/us/app/ton-tim/id1661847925",
+        playStore: "https://play.google.com/store/apps/details?id=com.app.tontim",
+        detailedImages: [
+          "images/tontim/1.png",
+          "images/tontim/2.png",
+        ]
+      },
+
+
+
+
+    ];
+
+    const SKILLS = [
+      { category: "Platforms", items: ["iOS (Swift/SwiftUI)", "Android (Kotlin)", "Flutter (Dart)"] },
+      { category: "Frameworks", items: ["Combine", "RxSwift", "Jetpack Compose", "Coroutines"] },
+      { category: "Architecture", items: ["MVVM-C", "VIPER", "Clean", "Modularization"] },
+      { category: "Methodology", items: ["TDD", "CI/CD", "Fastlane", "GitHub Actions"] }
+    ];
+
+    // Populate Project List (Simplified Minimalist Grid)
+    const projectList = document.getElementById('project-list');
+    PROJECTS.forEach((p, idx) => {
+      const div = document.createElement('div');
+      div.className = "bg-white border border-border rounded-3xl p-8 hover:border-accent hover:shadow-sleek transition-all cursor-pointer group flex flex-col h-full";
+      div.onclick = () => showDetail(p.id);
+      div.innerHTML = `
+          <div class="space-y-6 flex flex-col h-full">
+            <div class="flex flex-col gap-6">
+               <div class="flex justify-between items-start">
+                  <div class="w-20 h-20 rounded-3xl bg-bg border border-border flex items-center justify-center shadow-sm overflow-hidden group-hover:border-accent/40 transition-colors">
+                     <img src="${p.logo}" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+                  </div>
+                  <div class="w-10 h-10 rounded-full bg-bg border border-border flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-colors">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                  </div>
+               </div>
+               <div>
+                  <h3 class="text-2xl font-black text-text-main group-hover:text-accent transition-colors">${p.title}</h3>
+                  <div class="text-[10px] font-black text-text-dim/60 uppercase tracking-widest mt-1">${p.role}</div>
+               </div>
+            </div>
+
+            <p class="text-text-dim text-sm leading-relaxed line-clamp-3">
+               ${p.description}
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 mt-auto pt-6 border-t border-border/50">
+               ${p.tech.slice(0, 3).map(t => `<span class="text-[9px] font-bold text-text-dim/80 bg-bg px-2 py-0.5 rounded-md">${t}</span>`).join('')}
+               ${p.tech.length > 3 ? `<span class="text-[9px] font-bold text-accent">+${p.tech.length - 3}</span>` : ''}
+            </div>
+          </div>
+        `;
+      projectList.appendChild(div);
+    });
+
+    // Populate Stack List (Redesigned)
+    const stackList = document.getElementById('stack-list');
+    SKILLS.forEach(s => {
+      const div = document.createElement('div');
+      div.className = "stack-category";
+      div.innerHTML = `
+          <div class="text-[10px] font-black text-accent uppercase tracking-widest mb-6 border-b border-border pb-4">${s.category}</div>
+          <div class="flex flex-wrap gap-2">
+            ${s.items.map(i => `<span class="sleek-pill !bg-gray-50/50">${i}</span>`).join('')}
+          </div>
+        `;
+      stackList.appendChild(div);
+    });
+
+    // Detail Logic
+    const overlay = document.getElementById('detail-overlay');
+    const detailContent = document.getElementById('detail-content');
+    const closeDetail = document.getElementById('close-detail');
+
+    function showDetail(id) {
+      const p = PROJECTS.find(proj => proj.id === id);
+      detailContent.innerHTML = `
+          <div class="space-y-24">
+             <div class="space-y-6">
+                <h2 class="text-8xl font-black tracking-tighter text-text-main leading-none">${p.title}</h2>
+                <div class="flex flex-wrap gap-3">
+                   ${p.tech.map(t => `<span class="sleek-pill !bg-text-main !text-white !border-0">${t}</span>`).join('')}
+                </div>
+             </div>
+
+             <div class="space-y-12">
+                <div class="micro-label-sleek">Engineering Core</div>
+                <p class="text-3xl text-text-main font-medium leading-relaxed">${p.description}</p>
+                <div class="grid gap-6">
+                   ${p.impact.map(i => `
+                     <div class="p-10 bg-white border border-border rounded-3xl flex gap-6 items-start shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="text-accent shrink-0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                        <span class="text-text-main font-bold text-xl leading-snug">${i}</span>
+                     </div>
+                   `).join('')}
+                </div>
+             </div>
+
+             <div class="space-y-12">
+                 <div class="micro-label-sleek">Interface Analysis</div>
+                 <div class="flex overflow-x-auto gap-10 pb-16 no-scrollbar">
+                    ${p.detailedImages.map(img => `
+                        <div class="sleek-mockup w-[280px] h-[580px] shrink-0 border-[8px] !border-text-main">
+                           <div class="sleek-mockup-screen">
+                               <img src="${img}" class="w-full h-full object-cover p-2 rounded-[28px]" referrerPolicy="no-referrer">
+                           </div>
+                        </div>
+                    `).join('')}
+                 </div>
+             </div>
+          </div>
+
+          <aside class="sticky top-10 flex flex-col gap-10">
+             <div class="sleek-card !bg-white !p-10 space-y-10 border-0 shadow-lg">
+                <div class="space-y-3">
+                   <div class="micro-label-sleek">Position</div>
+                   <div class="text-3xl font-black text-text-main">${p.role}</div>
+                </div>
+                <div class="space-y-5">
+                   <div class="micro-label-sleek">Deployments</div>
+                   <div class="grid gap-3">
+                      <a href="${p.appStore}" target="_blank" class="p-5 bg-text-main text-white rounded-2xl flex items-center justify-center gap-3 font-black text-xs hover:bg-accent transition-all shadow-md">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                         APP STORE
+                      </a>
+                      <a href="${p.playStore}" target="_blank" class="p-5 bg-white border border-border rounded-2xl flex items-center justify-center gap-3 font-black text-xs hover:border-accent transition-all">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                         PLAY STORE
+                      </a>
+                   </div>
+                </div>
+             </div>
+             <div class="p-10 bg-accent text-white rounded-[32px] shadow-2xl">
+                <div class="text-xs font-black uppercase tracking-[0.2em] mb-4 opacity-70">Architecture Quote</div>
+                <p class="text-lg font-bold leading-relaxed">
+                   "Clean code is not just a standard, it's a commitment to future stability and seamless scalability."
+                </p>
+             </div>
+          </aside>
+        `;
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    closeDetail.onclick = () => {
+      overlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    };
+  </script>
+</body>
+
+</html>
