@@ -29,7 +29,103 @@
         }
       }
     }
+    
   </script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+  apiKey: "AIzaSyDjVjE5FN8cdLIE4Hgn9FYnt0y5I3pL_sA",
+  authDomain: "portfolio-ed718.firebaseapp.com",
+  databaseURL: "https://portfolio-ed718-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "portfolio-ed718",
+  storageBucket: "portfolio-ed718.firebasestorage.app",
+  messagingSenderId: "889111750040",
+  appId: "1:889111750040:web:9cc98ae240809c136af7ed",
+  measurementId: "G-RQ2MN6GKWL"
+};
+
+        // init
+        firebase.initializeApp(firebaseConfig);
+        firebase.analytics();
+
+        const db = firebase.database();
+
+        /* ==============================
+           LEVEL 3 UNIQUE VISITOR LOGIC
+        ================================= */
+
+        // 1. create / get unique user id
+        function getUserId() {
+            let uid = localStorage.getItem("uid");
+
+            if (!uid) {
+                uid = crypto.randomUUID(); // unique per browser
+                localStorage.setItem("uid", uid);
+            }
+
+            return uid;
+        }
+
+        const userId = getUserId();
+
+        // 2. user reference in DB
+        const userRef = db.ref("visitors/users/" + userId);
+
+        // 3. check if first time visit
+        userRef.once("value").then(async (snap) => {
+            if (!snap.exists()) {
+
+                // mark user as visited
+                // userRef.set({
+                //     firstVisit: Date.now()
+                // });
+                const location = await getVisitorLocation();
+                const country = location.country || "Unknown";
+                const city = location.city || "Unknown";
+                // خزّن المستخدم + الموقع
+                userRef.set({
+                    firstVisit: Date.now(),
+                    country: country,
+                    city: city
+                });
+
+                // increase TOTAL visitors only once per user
+                db.ref("visitors/total").transaction((count) => {
+                    return (count || 0) + 1;
+                });
+                db.ref(`visitors/locations/${country}/${city}`)
+                    .transaction((count) => {
+                        return (count || 0) + 1;
+                    });
+            }
+        });
+
+        // 4. show counter (optional)
+        db.ref("visitors/total").on("value", (snap) => {
+            console.log("Visitors:", snap.val());
+        });
+        async function getVisitorLocation() {
+            try {
+                // const res = await fetch("https://ipapi.co/json/");
+                const res = await fetch("https://ipapi.co/json/?cors=true");
+                const data = await res.json();
+
+                return {
+                    country: data.country_name || null,
+                    city: data.city || null
+                };
+            } catch (e) {
+                return {
+                    country: null,
+                    city: null
+                };
+            }
+        }
+    </script>
   <style>
     :root {
       --bg: #f8f9fb;
